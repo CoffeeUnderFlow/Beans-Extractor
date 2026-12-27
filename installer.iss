@@ -39,7 +39,7 @@ InfoBeforeFile=LICENSE
 
 [Messages]
 WelcomeLabel1=Welcome to Beans Extractor
-WelcomeLabel2=This will install [name/ver] by CoffeeUnderFlow on your computer.%n%nClick Next to continue, or Cancel to exit Setup.
+WelcomeLabel2=This will install [name/ver] by CoffeeUnderFlow on your computer.
 
 [Files]
 Source: "dist\BeansExtractor\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
