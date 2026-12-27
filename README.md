@@ -45,6 +45,16 @@ Requires Windows 10 or 11 (64-bit).
 
 Supported sites depend on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [gallery-dl](https://github.com/mikf/gallery-dl) and on the sites themselves. Not every link is guaranteed to work.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/home.png" alt="Beans Extractor home screen" width="720">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/settings.png" alt="Settings: dark mode, parallel downloads, subtitles and cookies" width="360">
+</p>
+
 ## Using it
 
 1. Open Beans Extractor.
