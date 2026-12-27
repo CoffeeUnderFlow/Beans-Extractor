@@ -1,0 +1,432 @@
+<!-- Application Shell -->
+<div id="beans-app-shell" class="beans-app-shell">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="beans-sidebar" class="beans-sidebar" aria-label="Application sidebar">
+
+        <!-- Sidebar Toggle -->
+        <button id="beans-sidebar-toggle" class="beans-nav-button beans-menu-toggle"
+                type="button" title="Menu" aria-label="Toggle sidebar">
+            <span class="beans-nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </span>
+        </button>
+
+        <!-- Navigation -->
+        <nav class="beans-sidebar-actions" aria-label="Main navigation">
+
+            <button id="beans-home-button" class="beans-nav-button active"
+                    type="button" title="Home"  aria-current="page">
+                <span class="beans-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                </span>
+                <span class="beans-nav-label">Home</span>
+            </button>
+
+            <button id="beans-downloads-button" class="beans-nav-button"
+                    type="button" title="Downloads">
+                <span class="beans-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </span>
+                <span class="beans-nav-label">Downloads</span>
+                <!-- Empty = hidden (CSS :not(:empty)); sidebar.js fills it with the active count -->
+                <span id="beans-download-count" class="beans-nav-count"
+                      aria-label="Active downloads"></span>
+            </button>
+
+            <button id="beans-url-history-button" class="beans-nav-button"
+                    type="button" title="History">
+                <span class="beans-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </span>
+                <span class="beans-nav-label">URL History</span>
+            </button>
+
+        </nav>
+
+        <!-- URL History -->
+        <section id="beans-history-section" class="beans-sidebar-history-wrapper"
+                 aria-label="Recent links">
+            <div class="beans-sidebar-section-head">
+                <span>Recent links</span>
+            </div>
+
+            <div id="beans-url-list" class="beans-url-list">
+                <div class="beans-empty-state">
+                    Your analyzed URLs will appear here.
+                </div>
+            </div>
+
+            <div class="beans-list-footer">
+                <button type="button" class="beans-info" data-tip="Clears saved links only." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+
+                <button id="beans-clear-urls" class="beans-clear-btn" type="button">Clear all</button>
+            </div>
+        </section>
+
+        <!-- Sidebar Footer -->
+        <div class="beans-sidebar-bottom">
+            <button id="beans-settings-button" class="beans-nav-button"
+                    type="button" title="Settings">
+                <span class="beans-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </span>
+                <span class="beans-nav-label">Settings</span>
+            </button>
+                        <button id="beans-restart-button" class="beans-nav-button" type="button" title="Restart" onclick="restartApp()">
+                <span class="beans-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+                </span>
+                <span class="beans-nav-label">Restart app</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="beans-workspace">
+        <header class="beans-topbar">
+            <div id="beans-offline" class="beans-offline" role="status" hidden>No internet connection</div>
+            <button id="beans-top-downloads" class="beans-top-downloads"
+                    type="button" aria-label="Downloads" title="Downloads">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- The extractor card is moved in here by sidebar.js -->
+        <div class="beans-workspace-content"></div>
+    </main>
+
+    <!-- DOWNLOAD DRAWER BACKDROP -->
+    <div id="beans-drawer-scrim" class="beans-drawer-scrim"></div>
+
+    <!-- DOWNLOAD HISTORY DRAWER -->
+    <aside id="beans-download-drawer" class="beans-download-drawer"
+           aria-label="Download history" aria-hidden="true">
+
+        <header class="beans-drawer-header">
+            <h2>Recent download history</h2>
+            <button id="beans-close-drawer" class="beans-modal-close"
+                    type="button" aria-label="Close downloads">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- One scrolling body: in-progress work first, finished items below -->
+        <div id="beans-drawer-body" class="beans-drawer-body">
+            <div id="beans-download-active" class="beans-download-active"></div>
+            <div id="beans-download-list" class="beans-download-list"></div>
+        </div>
+
+        <!-- Drawer footer -->
+        <div class="beans-list-footer">
+            <button type="button" class="beans-info" data-tip="Clearing history never deletes downloaded files." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+
+            <button id="beans-clear-downloads" class="beans-clear-btn" type="button">Clear all</button>
+        </div>
+
+    </aside>
+
+<!-- SETTINGS MODAL -->
+<div id="settings-modal" class="beans-modal-backdrop">
+    <div class="beans-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="beans-settings-title">
+
+        <header class="beans-modal-header">
+            <h3 id="beans-settings-title">Settings</h3>
+            <button id="settings-close" class="beans-modal-close" type="button"
+                    onclick="settingsCloseOrBack()" aria-label="Close settings">
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+                <svg class="icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Segmented Tab Navigation -->
+        <div class="beans-settings-tabs" role="tablist" aria-label="Settings sections">
+            <button type="button" id="tab-btn-preferences" class="beans-tab-btn active" role="tab"
+                    aria-selected="true" aria-controls="tab-preferences"
+                    onclick="switchSettingsTab('preferences', this)">Preferences</button>
+            <button type="button" id="tab-btn-about" class="beans-tab-btn" role="tab"
+                    aria-selected="false" aria-controls="tab-about"
+                    onclick="switchSettingsTab('about', this)">About<i id="about-update-dot" class="beans-dot" hidden></i></button>
+        </div>
+
+        <div id="settings-error" class="beans-modal-error" role="alert" hidden></div>
+
+        <!-- ==================== PREFERENCES ==================== -->
+        <div id="tab-preferences" class="beans-tab-panel active" role="tabpanel" aria-labelledby="tab-btn-preferences">
+
+            <div class="beans-settings-row2">
+                <div class="beans-settings-field">
+                    <label for="beans-theme-toggle">Appearance</label>
+                    <div class="beans-theme-switcher" id="beans-theme-row">
+                        <span class="beans-theme-left">
+                            <span id="beans-theme-icon" class="beans-theme-icon-box" aria-hidden="true">☾</span>
+                            <span class="beans-theme-text"><strong id="beans-theme-label">Dark mode</strong></span>
+                        </span>
+                        <button id="beans-theme-toggle" class="beans-theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark mode"><i></i></button>
+                    </div>
+                </div>
+
+                <div class="beans-settings-field">
+                    <label id="parallel-label">Parallel downloads <button type="button" class="beans-info" data-tip="How many downloads run at once. More is not always faster, and some sites limit many at a time." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></label>
+                    <div id="setting-max-parallel" class="beans-stepper" role="spinbutton" tabindex="0"
+                         aria-labelledby="parallel-label" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="2 at a time">
+                        <button type="button" class="beans-stepper-btn" data-step="-1" aria-label="Fewer downloads at once" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"/></svg>
+                        </button>
+                        <div class="beans-stepper-mid">
+                            <div class="beans-odo" aria-hidden="true">
+                                <div class="beans-odo-strip"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+                            </div>
+                            <span class="beans-stepper-read" aria-hidden="true">Balanced</span>
+                            <div class="beans-stepper-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                        </div>
+                        <button type="button" class="beans-stepper-btn" data-step="1" aria-label="More downloads at once" tabindex="-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="beans-settings-field">
+                <label for="setting-download-dir">Download folder <button type="button" class="beans-info" data-tip="Saved in a “Beans Extractor” folder inside this location." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></label>
+                <div class="beans-settings-inline">
+                    <input type="text" id="setting-download-dir">
+                    <button type="button" class="beans-icon-button" onclick="selectFolder()" title="Browse folder" aria-label="Browse folder">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <section id="subtitle-settings-block">
+                <div class="me-subtitle-row">
+                    <div class="me-subtitle-title">Include subtitles <button type="button" class="beans-info" data-tip="When off, subtitles are never fetched or embedded." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div>
+                    <label class="me-subtitle-switch" aria-label="Include subtitles">
+                        <input id="settings-include-subtitles" type="checkbox">
+                        <span class="me-subtitle-slider"></span>
+                    </label>
+                </div>
+                <div id="settings-subtitle-language-group" class="me-subtitle-language" style="display:none;">
+                    <label for="settings-subtitle-language">Subtitle language <button type="button" class="beans-info" data-tip="Creator subtitles first, auto-generated as fallback." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></label>
+                    <select id="settings-subtitle-language">
+                        <option value="en" selected>English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ar">Arabic</option>
+                        <option value="bn">Bengali</option>
+                        <option value="zh-Hans">Chinese (Simplified)</option>
+                        <option value="zh-Hant">Chinese (Traditional)</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="ru">Russian</option>
+                        <option value="it">Italian</option>
+                        <option value="ur">Urdu</option>
+                        <option value="pa">Punjabi</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="mr">Marathi</option>
+                        <option value="id">Indonesian</option>
+                        <option value="tr">Turkish</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="th">Thai</option>
+                        <option value="nl">Dutch</option>
+                        <option value="pl">Polish</option>
+                        <option value="sv">Swedish</option>
+                        <option value="uk">Ukrainian</option>
+                        <option value="fa">Persian</option>
+                        <option value="el">Greek</option>
+                        <option value="he">Hebrew</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="beans-settings-field">
+                <label for="setting-cookies-file">Cookies file <button type="button" class="beans-info" data-tip="If a site blocks access, upload your browser’s cookies.txt. It stays on this computer." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></label>
+                <div class="beans-cookies-row">
+                    <input type="file" id="setting-cookies-file" accept=".txt" hidden>
+                    <button type="button" id="beans-choose-cookies" class="beans-settings-button">Choose file…</button>
+                    <span id="cookie-file-name" class="beans-file-name">No file chosen</span>
+                    <button id="beans-upload-cookies" class="beans-settings-button" type="button" onclick="uploadCookiesFile()">Upload</button>
+<button id="beans-remove-cookies" class="beans-settings-button beans-danger-btn" type="button" onclick="removeCookiesFile()" hidden>Remove</button>
+                </div>
+                <span id="cookie-upload-status" role="status"></span>
+            </div>
+        </div>
+
+        <!-- ==================== ABOUT ==================== -->
+        <div id="tab-about" class="beans-tab-panel" role="tabpanel" aria-labelledby="tab-btn-about">
+
+            <div class="beans-about-card">
+                <div class="beans-about-header">
+                    <div>
+                        <h4 class="beans-app-name">Beans Extractor</h4>
+                        <p class="beans-app-tagline">Desktop Media Downloader · by CoffeeUnderFlow</p>
+                    </div>
+                    <span class="beans-version-badge">v<span id="app-version">{{ app_version|default('1.0.0') }}</span></span>
+                </div>
+                <div class="beans-update-row">
+                    <span id="update-status" class="beans-update-status" role="status">Check for a newer version.</span>
+                    <a id="update-download" class="beans-settings-button" href="#" target="_blank" rel="noopener noreferrer" hidden>Download</a>
+                    <button id="update-check" type="button" class="beans-settings-button">Check for updates</button>
+                </div>
+                <div class="beans-update-row">
+                    <div class="beans-update-status">
+                        <span class="beans-engine-title">Downloader engine <button type="button" class="beans-info" data-tip="yt-dlp, which reads each website. Keep it updated; applies after restart." aria-label="More information"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></span>
+                        <span id="engine-status" class="beans-engine-sub" role="status">Checking…</span>
+                    </div>
+                    <button id="engine-action" type="button" class="beans-settings-button">Check</button>
+                </div>
+            </div>
+
+            <div class="beans-group-list">
+                <button type="button" class="beans-row-link" data-legal="privacy"><span>Privacy Policy</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+                <button type="button" class="beans-row-link" data-legal="terms"><span>Terms of Use</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+                <button type="button" class="beans-row-link" data-legal="licenses"><span>Licenses</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+
+            <div class="beans-group-list">
+                <a class="beans-row-link" href="https://coffeeunderflow.in/beans-extractor" target="_blank" rel="noopener noreferrer"><span>Website</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+                <a class="beans-row-link" href="https://github.com/CoffeeUnderFlow/Beans-Extractor" target="_blank" rel="noopener noreferrer"><span>Source code</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+                <button type="button" class="beans-row-link" data-legal="troubleshooting"><span>Troubleshooting</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+                <a class="beans-row-link" href="https://github.com/CoffeeUnderFlow/Beans-Extractor/issues" target="_blank" rel="noopener noreferrer"><span>Report a problem</span><svg class="beans-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+        </div>
+
+        <!-- Legal pages open here (no tab button); Back returns to About -->
+        <div id="tab-legal" class="beans-tab-panel" role="tabpanel" aria-label="Legal">
+            <h4 id="legal-title" class="beans-legal-title"></h4>
+            <div id="legal-body" class="beans-legal-body"></div>
+        </div>
+
+        <!-- Actions (Shared Footer) -->
+        <footer id="settings-actions" class="beans-settings-actions">
+            <button type="button" class="beans-settings-button"
+                    onclick="closeSettingsModal()">Cancel</button>
+            <button id="settings-save-btn" type="button"
+                    onclick="saveSettings()">Save</button>
+        </footer>
+
+    </div>
+</div>
+
+<!-- Legal texts.-->
+<template id="legal-troubleshooting">
+    <h5>A download fails or a site stops working</h5>
+    <p>Websites change often. Open Settings → About and update the downloader engine, then restart the app and try again. This fixes most problems.</p>
+    <h5>“Sign in” or “age-restricted” errors</h5>
+    <p>Some links need you to be logged in. Export your browser cookies as a .txt file, then upload it in Settings → Preferences → Cookies file.</p>
+    <h5>Nothing happens after pasting a link</h5>
+    <p>Check that the link opens in your browser and is a direct link to the video or post. Private pages and some live streams cannot be read. Use the ✕ next to the loading pill to stop a slow check and try again.</p>
+    <h5>Downloads are slow or keep failing</h5>
+    <p>Lower “Parallel downloads” in Settings → Preferences. Running many downloads at once can make some sites refuse the connection.</p>
+    <h5>I can’t find my files</h5>
+    <p>Files are saved in your download folder, sorted into Video, Audio and Images. Open the downloads panel and use the folder icon on a finished item to show it.</p>
+    <h5>The app looks stuck</h5>
+    <p>Use the Restart button in the sidebar, below Settings. Downloads in progress will be stopped.</p>
+    <h5>How do I update the app?</h5>
+    <p>When a new version is available, a window appears. Choose Update, wait for the download, then choose Install and restart. Your settings and history are kept.</p>
+    <h5>Still stuck?</h5>
+    <p>Include the link (if it is public), the error message and your app version.</p>
+    <p><a class="beans-settings-button beans-issue-btn" href="https://github.com/CoffeeUnderFlow/Beans-Extractor/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues</a></p>
+</template>
+
+<template id="legal-privacy">
+    <p><em>Last updated: November 2026.</em></p>
+    <h5>Your data stays on your computer</h5>
+    <p>Beans Extractor does not collect, store or send your personal data, links, downloads or settings to the developer or any third party. There are no accounts, analytics or advertising.</p>
+    <h5>What is stored locally</h5>
+    <p>Your settings, link history, download history and any cookies file you upload is saved only on your computer. “Clear all” removes the history entries; deleting the app’s data folder removes everything else.</p>
+    <h5>Connections the app makes</h5>
+    <p>When you paste a link, the app contacts that website (directly, from your computer) to read the media information and to download it. If you use “Check for updates”, it contacts GitHub to look up the latest release. Those services see your IP address like any website you visit and have their own privacy policies.</p>
+    <h5>Cookies file</h5>
+    <p>If you upload a cookies file (.txt) it is kept on your computer and only used when a site requires it. Treat it like a password: it can contain login sessions.</p>
+    <h5>Contact</h5>
+    <p>Questions: open an issue on the project’s GitHub page.</p>
+</template>
+
+<template id="legal-terms">
+    <p><em>Last updated: November 2026.</em></p>
+    <h5>Use at your own responsibility</h5>
+    <p>Beans Extractor is a tool for saving media. You are responsible for what you download and how you use it. Only download content you own, that is in the public domain, or that you have permission to save, and follow the terms of the websites you use and the laws where you live.</p>
+    <h5>No affiliation</h5>
+    <p>Beans Extractor is not affiliated with, endorsed by or sponsored by any website or service it can work with.</p>
+    <h5>No warranty</h5>
+    <p>The app is provided “as is”, without warranty of any kind. Websites change often and downloads may fail or stop working at any time. To the extent the law allows, the developer is not liable for any loss or damage arising from using the app.</p>
+    <h5>Open source</h5>
+    <p>Beans Extractor is free and open-source software. Its source code and the license that governs copying, changing and sharing it are published on the project’s GitHub page.</p>
+</template>
+
+<template id="legal-licenses">
+    <p>Beans Extractor is free software released under the <strong><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GNU General Public License, version 2</a></strong> (GPL-2.0). The full license text is in the LICENSE file shipped with the app and in the <a href="https://github.com/CoffeeUnderFlow/Beans-Extractor" target="_blank" rel="noopener noreferrer">source repository</a>.</p>
+    <h5>Built with</h5>
+    <ul>
+        <li><strong><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp</a></strong> — <a href="https://unlicense.org" target="_blank" rel="noopener noreferrer">Unlicense</a> (public domain)</li>
+        <li><strong><a href="https://github.com/mikf/gallery-dl" target="_blank" rel="noopener noreferrer">gallery-dl</a></strong> — <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GPL-2.0</a></li>
+        <li><strong><a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer">FFmpeg</a></strong> — <a href="https://ffmpeg.org/legal.html" target="_blank" rel="noopener noreferrer">LGPL / GPL</a>, depending on the build</li>
+        <li><strong><a href="https://flask.palletsprojects.com" target="_blank" rel="noopener noreferrer">Flask</a></strong> — <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener noreferrer">BSD-3-Clause</a></li>
+        <li><strong><a href="https://pywebview.flowrl.com" target="_blank" rel="noopener noreferrer">pywebview</a></strong> — <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener noreferrer">BSD-3-Clause</a></li>
+        <li><strong><a href="https://github.com/lexiforest/curl_cffi" target="_blank" rel="noopener noreferrer">curl_cffi</a></strong> — <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a></li>
+        <li><strong><a href="https://www.python.org" target="_blank" rel="noopener noreferrer">Python</a></strong> — <a href="https://docs.python.org/3/license.html" target="_blank" rel="noopener noreferrer">PSF License</a></li>
+    </ul>
+    <p>Each project is the work of its own authors and is used under its own license. Source code for the bundled programs is available from their official project pages.</p>
+    <div class="license-files-wrap" hidden>
+        <h5>License files included with the app</h5>
+        <div id="license-files" class="beans-group-list"></div>
+    </div>
+    <h5>No warranty</h5>
+    <p>This program comes with <strong>no warranty</strong>, to the extent permitted by law. You may copy, change and share it under the terms of the GPL-2.0. If you share it, you must also make the source code available.</p>
+    <p><em>© 2026 CoffeeUnderFlow</em></p>
+</template>
+
+</div>

@@ -1,0 +1,38 @@
+# Credentials and Secrets
+wireproxy.conf
+cookies.txt
+.env
+
+# Downloaded and Intermediate Files
+downloads/
+*.mp4
+*.mp3
+*.mkv
+*.webm
+*.part
+*.ytdl
+*.temp
+
+# Python Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Build output
+dist/
+build/
+Output/
+ffmpeg.exe
+ffprobe.exe
+
+# Editor, OS and temp files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.tmp-*
+*.log

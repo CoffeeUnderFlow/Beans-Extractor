@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ theme|default('dark') }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beans Extractor</title>
+    <!-- sidebar.css owns tokens/theme/shell/settings; style.css owns the extractor card. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar shell: contains workspace, downloads drawer and settings modal -->
+    {% include 'sidebar.html' %}
+
+    <!-- Main extractor content (moved into the workspace by sidebar.js) -->
+    <div class="extractor-card">
+        <div id="error-banner" class="error-banner" style="display: none;"></div>
+
+        <!-- STEP 1: URL input -->
+        <div id="phase-2">
+            <header class="hero">
+                <h1 class="hero-title">Paste a link.<span>Get the file.</span></h1>
+                <p class="hero-sub">Video, audio and images from almost anywhere.</p>
+            </header>
+            <form id="inspect-form" class="input-group">
+                <input type="text" id="url-input" placeholder="Paste video or media link..." autofocus>
+                <button type="button" id="inspect-clear" class="inspect-clear" hidden>Clear</button>
+
+                <button type="submit" id="inspect-btn" class="btn-primary">
+                    <span id="btn-text">Paste</span>
+                    <div class="loader-dots" id="btn-loader" style="display: none;">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </button>
+
+                <button type="button" id="inspect-stop" class="inspect-stop" title="Stop (Esc)" aria-label="Stop" hidden>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- STEP 2: format / image selection -->
+        <div id="phase-3" class="phase-view" style="display: none;">
+
+            <!-- VIDEO/AUDIO UI -->
+            <div id="video-ui">
+                <div class="preview-box">
+                    <img id="meta-thumb" src="" alt="Thumbnail">
+                    <div class="preview-meta">
+                        <div id="meta-title">Loading...</div>
+                        <div id="meta-duration">00:00</div>
+                    </div>
+                </div>
+
+                <p class="section-label">Format</p>
+                <div id="quality-grid" class="quality-grid"></div>
+
+                <button id="download-btn" class="btn-primary" onclick="triggerDownload()">
+                    Download
+                </button>
+            </div>
+
+            <!-- IMAGE GALLERY UI -->
+            <div id="image-ui" style="display: none;">
+                <div class="carousel-viewport">
+                    <button id="carousel-prev" class="btn-secondary carousel-btn"
+                        aria-label="Previous image">&#8592;</button>
+
+                    <img id="carousel-main-img" src="" alt="Gallery Preview">
+
+                    <button id="carousel-next" class="btn-secondary carousel-btn"
+                        aria-label="Next image">&#8594;</button>
+                </div>
+
+                <p class="section-label">Choose Images</p>
+                <div id="image-grid" class="quality-grid"></div>
+
+                <button id="dl-selected-btn" class="btn-primary" onclick="triggerImageDownload()">
+                    Download Selected
+                </button>
+            </div>
+
+                        <!-- PLAYLIST UI -->
+            <div id="playlist-ui" style="display: none;">
+                <div class="pl-head">
+                    <div class="pl-heading">
+                        <div id="pl-title" class="pl-title"></div>
+                        <div id="pl-sub" class="pl-sub"></div>
+                    </div>
+                    <button type="button" id="pl-toggle-all" class="pl-toggle">Select all</button>
+                </div>
+
+                <div id="pl-list" class="pl-list" role="group" aria-label="Playlist videos"></div>
+
+                <p class="section-label">Select Output Format</p>
+                <div id="pl-quality" class="quality-grid"></div>
+
+                <button id="pl-download-btn" class="btn-primary" onclick="triggerPlaylistDownload()">
+                    Download
+                </button>
+            </div>
+
+            <!-- Progress is shown in the Downloads drawer, so this just returns to step 1. -->
+            <button class="btn-secondary cancel-btn" onclick="resetToPhase2()">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='sidebar.js') }}"></script>
+</body>
+
+</html>
+
+
+<!-- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+
+⠰⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣦⣤⣄⡀⠀⠀⠀
+⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀
+⠀⢸⣿⣿⣿⣿⣿⣿⠟⠛⠉⠉⠉⣿⣿⣿⣿⡇⠀
+⠀⠈⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⣠⣿⣿⣿⣿⠇⠀
+⠀⠀⣿⣿⡿⠁⠀⠀⠀⢀⣠⣾⣿⣿⡿⠟⠁⠀⠀
+⠀⠀⣿⣿⣿⣤⣤⣴⣾⣿⣿⣿⣿⣤⣄⣀⠀⠀⠀
+⠀⠀⣿⣿⣿⣿⣿⡿⠟⠉⠁⠀⠀⢸⣿⣿⣷⣄⠀
+⠀⢠⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⡇
+⠀⢸⣿⣿⡟⠀⠀⠀⠀⠀⣠⣴⣿⣿⣿⣿⣿⣿⠇
+⠀⣿⣿⣿⣧⣤⣤⣤⣶⣿⣿⣿⣿⣿⣿⣿⠿⠋⠀
+⠘⠿⠿⠿⠿⠿⠿⠿⠿⠿⠿⠛⠛⠛⠉⠀⠀⠀⠀
+
+-->

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    
+    <linearGradient id="bean-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F69C0E" />
+      <stop offset="55%" stop-color="#EA8B04" />
+      <stop offset="100%" stop-color="#D97A00" />
+    </linearGradient>
+
+    
+    <linearGradient id="bean-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFC247" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#B86200" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="256" height="256" rx="52" ry="52" fill="url(#bean-bg)" />
+  <rect x="1.5" y="1.5" width="253" height="253" rx="50.5" ry="50.5" fill="none" stroke="url(#bean-rim)" stroke-width="3" />
+
+  
+  <path fill="#0D0D0D" fill-rule="evenodd" d="
+    M 72 44
+    C 102 42 132 42 150 47
+    C 172 53 182 69 180 90
+    C 178 108 164 120 144 127
+    C 172 133 188 151 186 175
+    C 184 198 163 213 130 216
+    C 109 218 88 217 72 214
+    C 86 160 86 98 72 44 Z
+
+    M 148 76
+    C 138 72 120 82 108 98
+    C 96 113 94 127 103 131
+    C 112 135 131 124 143 108
+    C 155 93 157 80 148 76 Z
+
+    M 150 138
+    C 140 134 120 146 107 163
+    C 94 180 92 195 102 199
+    C 112 203 132 191 145 174
+    C 158 157 160 142 150 138 Z
+  " />
+</svg>
