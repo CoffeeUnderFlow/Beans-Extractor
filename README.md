@@ -48,11 +48,15 @@ Supported sites depend on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [galler
 ## Screenshots
 
 <p align="center">
+  <img src="assets/screenshots/installer-welcome.png" alt="Beans Extractor installer" width="720">
+</p>
+
+<p align="center">
   <img src="assets/screenshots/home.png" alt="Beans Extractor home screen" width="720">
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/settings.png" alt="Settings: dark mode, parallel downloads, subtitles and cookies" width="360">
+  <img src="assets/screenshots/settings.png" alt="Settings: dark mode, parallel downloads, subtitles and cookies" width="720">
 </p>
 
 ## Using it
